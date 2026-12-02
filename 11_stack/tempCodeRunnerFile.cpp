@@ -1,0 +1,2 @@
+  DisplayReverse(st);
+  cout<<endl;

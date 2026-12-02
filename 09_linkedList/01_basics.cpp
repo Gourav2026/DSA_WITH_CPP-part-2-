@@ -1,0 +1,50 @@
+#include<iostream>
+using namespace std;
+
+class Node{
+  public:
+   int val; 
+   Node* next;
+   Node(int val){
+     this->val=val;  // also we can write this.val=val;
+     this->next=NULL;
+   }
+};
+
+int main(){
+  Node a(10);
+  Node b(20);
+  Node c(30);
+  Node d(40);
+
+  cout<<a.val<<endl;
+  cout<<a.next<<endl;
+
+  a.next=&b;
+  b.next=&c;
+  c.next=&d;
+
+  cout<<"after linking"<<endl;
+
+  cout<<a.val<<endl;
+  cout<<a.next<<endl;
+
+  cout<<"different way to print the linked list"<<endl;
+  cout<<(*(*(*a.next).next).next).val<<endl;
+  cout<<(a.next -> next -> next -> val)<<endl;
+
+
+  cout<<endl;
+  cout<<endl;
+
+  cout<<"printing the linked list using while loop"<<endl;
+
+  Node temp=a;
+  while(1){
+    cout<<temp.val<<" ";
+    if(temp.next==NULL) break;
+    temp=*(temp.next);
+  }
+
+
+}
